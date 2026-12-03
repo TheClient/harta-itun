@@ -393,7 +393,7 @@
       aP1: 'Katalogu përmbledh informacionin teknik të disponueshëm për impiantet e trajtimit të ujërave të ndotura në Shqipëri në një format të përbashkët: vendndodhjen, operatorin, investimin, popullsinë ekuivalente dhe kapacitetin sipas projektit, ngarkesat e ndotjes, teknologjinë e trajtimit, menaxhimin e llumit dhe trupin ujor pritës.',
       aP2: 'Ky botim përmban 43 profile: 16 impiante në funksionim, 7 në ndërtim ose që pritet të fillojnë ndërtimin, 2 në fazën e përmirësimit, 7 në fazën e studimit të fizibilitetit / projekt-idesë dhe 11 ITUN të tjera e impiante të specializuara (burgje, landfille sanitare, ferma bulmeti).',
       aP3: 'Monografia shkencore u realizua me financimin e Agjencisë Kombëtare të Kërkimit Shkencor dhe Inovacionit (AKKSHI), në bashkëpunim me Universitetin Politeknik të Tiranës (UPT), përmes Fakultetit të Inxhinierisë së Ndërtimit (FIN) dhe Departamentit të Inxhinierisë së Mjedisit (DIM), në kuadër të projektit „Vlerësimi dhe analiza tekniko-inxhinierike e impianteve të trajtimit të ujërave të ndotura në Shqipëri”. U mbështet gjithashtu nga Marrëveshja e Bashkëpunimit ndërmjet AKUK dhe UPT (mars 2025).',
-      aAuthor: 'Autore: Prof. Dr. Enkelejda Gjinali', aDl: 'Shkarko katalogun', aDlSq: 'Katalogu (shqip, PDF)', aDlEn: 'Catalogue (English, PDF)',
+      aTeam: 'Grupi kërkimor', aTeamList: ['Prof. Asoc. Enkelejda GJINALI', 'Prof. Dr. Oltion MARKO', 'Ing. Santino SPAHIU', 'Ing. Fationa SINOJMERI'], aDl: 'Shkarko katalogun', aDlSq: 'Katalogu (shqip, PDF)', aDlEn: 'Catalogue (English, PDF)',
       aData: 'Të dhënat në hartë', aData1: 'Profilet, fotot dhe vlerat: Katalogu ITUN 2026 (botimi i printuar, nëntor 2026).',
       aData2: 'ITUN deri në 2055, aglomeratet, zonat e ndjeshme, basenet, lumenjtë dhe kufijtë administrativë: baza e të dhënave GIS e AKUK për DSIP-in e Direktivës (BE) 2024/3019 për trajtimin e ujërave të ndotura urbane, 2025–2055.',
       aData3: 'Hartat bazë: © OpenStreetMap, © CARTO, © Esri.',
@@ -438,7 +438,7 @@
       aP1: 'The catalogue brings together the available technical information on wastewater treatment plants in Albania in a common profile format: location, operator, investment, design population equivalent and capacity, pollutant loads, treatment technology, sludge management and receiving water.',
       aP2: 'This edition contains 43 facility profiles: 16 plants in operation, 7 under construction or about to start, 2 in the upgrade phase, 7 at feasibility-study or concept-design stage and 11 other WWTPs and specialised facilities (prisons, sanitary landfills, dairy farms).',
       aP3: 'The scientific monograph was funded by the National Agency for Scientific Research and Innovation (AKKSHI) in cooperation with the Polytechnic University of Tirana (UPT), through the Faculty of Civil Engineering (FIN) and the Department of Environmental Engineering (DIM), under the project “Technical and Engineering Assessment and Analysis of Wastewater Treatment Plants in Albania”. It was also supported by the Cooperation Agreement between AKUK and UPT (March 2025).',
-      aAuthor: 'Author: Prof. Dr. Enkelejda Gjinali', aDl: 'Download the catalogue', aDlSq: 'Katalogu (shqip, PDF)', aDlEn: 'Catalogue (English, PDF)',
+      aTeam: 'Research team', aTeamList: ['Assoc. Prof. Enkelejda GJINALI', 'Prof. Dr. Oltion MARKO', 'Eng. Santino SPAHIU', 'Eng. Fationa SINOJMERI'], aDl: 'Download the catalogue', aDlSq: 'Katalogu (shqip, PDF)', aDlEn: 'Catalogue (English, PDF)',
       aData: 'Data on the map', aData1: 'Profiles, photos and values: WWTP Catalogue 2026 (printed edition, November 2026).',
       aData2: 'WWTPs up to 2055, agglomerations, sensitive areas, river basins, rivers and administrative boundaries: AKUK GIS database for the DSIP of Directive (EU) 2024/3019 on urban wastewater treatment, 2025–2055.',
       aData3: 'Basemaps: © OpenStreetMap, © CARTO, © Esri.',
@@ -1001,7 +1001,7 @@
     $('.itm-about').innerHTML = `<div class="itm-wrap itm-about">
       <h2>${esc(t('aTitle'))}</h2><p class="itm-lede">${esc(t('aLede'))}</p>
       <div class="itm-about-grid">
-        <div class="itm-panel"><p>${esc(t('aP1'))}</p><p>${esc(t('aP2'))}</p><p>${esc(t('aP3'))}</p><p><b>${esc(t('aAuthor'))}</b></p></div>
+        <div class="itm-panel"><p>${esc(t('aP1'))}</p><p>${esc(t('aP2'))}</p><p>${esc(t('aP3'))}</p><p style="margin:14px 0 4px"><b>${esc(t('aTeam'))}:</b></p><ul>${t('aTeamList').map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>
         <div class="itm-col">
           <div class="itm-panel"><h3>${esc(t('aDl'))}</h3><div class="itm-dl">
             <a class="itm-pill itm-primary" href="${DOCS + PDF.sq}" target="_blank" rel="noopener">${ICON.pdf}<span>${esc(t('aDlSq'))}</span></a>
@@ -1066,6 +1066,10 @@
       else if (/^(STATISTIKA|STATS|STATISTICS)$/.test(u)) o.view = 'stats';
       else if (/^(RRETH|ABOUT)$/.test(u)) o.view = 'about';
       else if (/^(TOUR|PREZANTIM|PREZANTIMI)$/.test(u)) o.tour = true;
+      // optional switches (PowerPoint links / screenshots): sat = satellite close-up of the plant, layers, no list
+      else if (u === 'SAT' || u === 'SATELIT') o.sat = true;
+      else if (/^(DSIP|AGG|SENS|BASINS|BASHKI|QARK)$/.test(u)) (o.layers = o.layers || []).push(u);
+      else if (u === 'NOLIST') o.nolist = true;
     });
     return o;
   }
@@ -1160,7 +1164,15 @@
   function afterLoad() {
     const o = S.initHash || {};
     if (o.view) setView(o.view);
-    if (o.id) setTimeout(() => select(o.id, { fly: true }), 400);
+    if (o.layers) {
+      const key = { DSIP: 'dsip', AGG: 'agglomerations', SENS: 'sensitive', BASINS: 'basins', BASHKI: 'bashki', QARK: 'qark' };
+      o.layers.forEach((l) => { S.layers[key[l]] = true; }); applyLayers();
+    }
+    if (o.nolist) { S.sideOpen = false; root.classList.add('itm-side-closed'); }
+    if (o.id) setTimeout(() => {
+      select(o.id, { fly: !o.sat });
+      if (o.sat) { const p = BY[o.id]; setBasemap('sat'); map.jumpTo({ center: [p.lon, p.lat], zoom: 16.6, padding: { top: 60, bottom: 60, left: S.sideOpen ? sideW() : 0, right: detailW() } }); }
+    }, 400);
     if (o.tour) setTimeout(startTour, 600);
   }
 
