@@ -344,14 +344,18 @@
   #itun-app .itm-brand-a { font-size: 11.5px; }
 }
 
-/* map credit – same style as the author line, right side of the header (above "Rreth projektit" on narrow screens).
-   The author line always keeps priority: the credit wraps to two lines instead of truncating her name. */
+/* map credit – mirrors the title/author block on the left: same sizes, same two rows, right-aligned */
 #itun-app .itm-brand { flex: none; }
 #itun-app .itm-tab { white-space: nowrap; }
-#itun-app .itm-credit { flex: 0 1 auto; min-width: 0; font-size: 12.5px; line-height: 1.3; color: #cfe0f2; white-space: nowrap; align-self: center; text-align: right; }
-@media (max-width: 1250px) { #itun-app .itm-credit { font-size: 11.5px; white-space: normal; max-width: 130px; } #itun-app .itm-tab { padding: 8px 10px; } }
+#itun-app .itm-credit { flex: none; align-self: center; text-align: right; white-space: nowrap; }
+#itun-app .itm-credit-t { font-size: 17px; font-weight: 600; line-height: 1.15; color: #fff; }
+#itun-app .itm-credit-s { font-size: 12.5px; color: #cfe0f2; margin-top: 2px; }
+@media (max-width: 1250px) { #itun-app .itm-tab { padding: 8px 10px; } }
+@media (max-width: 1150px) { #itun-app .itm-btn-tour span { display: none; } }
 @media (max-width: 760px) {
-  #itun-app .itm-credit { display: block; margin-left: auto; }
+  #itun-app .itm-credit { margin-left: auto; }
+  #itun-app .itm-credit-t { font-size: 15px; }
+  #itun-app .itm-credit-s { font-size: 11.5px; }
 }
 /* phones: the author name wraps to a second line (never truncated); the map credit stays in "Rreth projektit" */
 @media (max-width: 560px) {
@@ -400,7 +404,7 @@
 
   const T = {
     sq: {
-      brand: 'ITUN Shqipëri 2026', brandAuthor: 'Autore e katalogut: Prof. Dr. Enkelejda Gjinali', brandAuthorS: 'Autore: Prof. Dr. Enkelejda Gjinali', mapCredit: 'Harta interaktive: Ing. Santino Spahiu', aAuthorK: 'Autore e katalogut', aAuthorName: 'Prof. Dr. Enkelejda Gjinali', aAuthorAff: 'Universiteti Politeknik i Tiranës · Fakulteti i Inxhinierisë së Ndërtimit · Departamenti i Inxhinierisë së Mjedisit', brandSub: 'Harta interaktive e Katalogut të Impianteve të Trajtimit të Ujërave të Ndotura',
+      brand: 'ITUN Shqipëri 2026', brandAuthor: 'Autore e katalogut: Prof. Dr. Enkelejda Gjinali', brandAuthorS: 'Autore: Prof. Dr. Enkelejda Gjinali', mapCreditT: 'Harta interaktive', mapCreditS: 'Ing. Santino Spahiu', aAuthorK: 'Autore e katalogut', aAuthorName: 'Prof. Dr. Enkelejda Gjinali', aAuthorAff: 'Universiteti Politeknik i Tiranës · Fakulteti i Inxhinierisë së Ndërtimit · Departamenti i Inxhinierisë së Mjedisit', brandSub: 'Harta interaktive e Katalogut të Impianteve të Trajtimit të Ujërave të Ndotura',
       tabMap: 'Harta', tabStats: 'Statistika', tabAbout: 'Rreth projektit', tour: 'Prezantimi', full: 'Ekran i plotë',
       search: 'Kërko impiantin, qytetin, kodin…', kProfiles: 'profile në katalog', kOp: 'në funksionim', kDsip: 'ITUN deri në 2055 (DSIP)',
       noResults: 'Asnjë impiant nuk përputhet me kërkimin.', bmLight: 'Hartë', bmSat: 'Satelit', bmTopo: 'Terren',
@@ -445,7 +449,7 @@
       tourK: 'Prezantimi', tourExit: 'Mbyll', tourPrev: 'Para', tourNext: 'Vazhdo', tourEnd: 'Përfundo', loading: 'Duke ngarkuar hartën…',
     },
     en: {
-      brand: 'WWTPs Albania 2026', brandAuthor: 'Catalogue author: Prof. Dr. Enkelejda Gjinali', brandAuthorS: 'Author: Prof. Dr. Enkelejda Gjinali', mapCredit: 'Interactive map: Eng. Santino Spahiu', aAuthorK: 'Author of the catalogue', aAuthorName: 'Prof. Dr. Enkelejda Gjinali', aAuthorAff: 'Polytechnic University of Tirana · Faculty of Civil Engineering · Department of Environmental Engineering', brandSub: 'Interactive map of the Wastewater Treatment Plants Catalogue',
+      brand: 'WWTPs Albania 2026', brandAuthor: 'Catalogue author: Prof. Dr. Enkelejda Gjinali', brandAuthorS: 'Author: Prof. Dr. Enkelejda Gjinali', mapCreditT: 'Interactive map', mapCreditS: 'Eng. Santino Spahiu', aAuthorK: 'Author of the catalogue', aAuthorName: 'Prof. Dr. Enkelejda Gjinali', aAuthorAff: 'Polytechnic University of Tirana · Faculty of Civil Engineering · Department of Environmental Engineering', brandSub: 'Interactive map of the Wastewater Treatment Plants Catalogue',
       tabMap: 'Map', tabStats: 'Statistics', tabAbout: 'About', tour: 'Guided tour', full: 'Full screen',
       search: 'Search plant, town, code…', kProfiles: 'profiles in the catalogue', kOp: 'in operation', kDsip: 'WWTPs to 2055 (DSIP)',
       noResults: 'No plant matches the search.', bmLight: 'Map', bmSat: 'Satellite', bmTopo: 'Terrain',
@@ -587,7 +591,7 @@
           <div class="itm-lang" role="group" aria-label="Language"><button data-lang="sq">SQ</button><button data-lang="en">EN</button></div>
           <button class="itm-icon-btn" data-act="full" data-tt="full">${ICON.full}</button>
         </div>
-        <div class="itm-credit" data-t="mapCredit"></div>
+        <div class="itm-credit"><div class="itm-credit-t" data-t="mapCreditT"></div><div class="itm-credit-s" data-t="mapCreditS"></div></div>
       </header>
       <aside class="itm-side">
         <div class="itm-side-head">
